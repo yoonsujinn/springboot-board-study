@@ -1,0 +1,189 @@
+
+/* 메인 영역 */
+.main-content:has(.write-container) {
+    padding:0;
+}
+/* 글쓰기 페이지 */
+.write-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 60px auto;
+    padding: 45px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    color: #f8fafc;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 제목 */
+.write-container h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+
+.write-subtitle {
+    color: #94a3b8;
+    margin-bottom: 40px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 입력 영역 */
+.form-group label {
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 28px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 52px;
+}
+
+.form-group textarea {
+    min-height: 260px;
+}
+.form-group input,
+.form-group textarea {
+    padding: 18px 20px;
+    box-sizing: border-box;
+    background: linear-gradient(
+            135deg,
+            rgba(30, 64, 120, 0.35),
+            rgba(3, 21, 51, 0.55),
+            rgba(37, 70, 125, 0.2)
+    );
+
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.2px;
+    resize: vertical;
+    outline: none;
+    box-shadow:
+            inset 0 1px 12px rgba(59, 130, 246, 0.12),
+            inset 0 0 20px rgba(96, 165, 250, 0.05);
+
+    transition: all 0.3s ease;
+}
+/* 내용 입력창 포커스 */
+.form-group input:focus
+.form-group textarea:focus {
+    border-color: rgba(96, 165, 250, 0.8);
+    background: linear-gradient(
+            135deg,
+            rgba(37, 99, 180, 0.4),
+            rgba(3, 21, 51, 0.7),
+            rgba(59, 130, 246, 0.2)
+    );
+    box-shadow:
+            inset 0 1px 15px rgba(59, 130, 246, 0.2),
+            0 0 12px rgba(59, 130, 246, 0.18);
+}
+
+/* 내용 placeholder */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aab8cc;
+    opacity: 1;
+}
+
+/* 버튼 영역 */
+.write-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 38px;
+}
+
+/* 취소 버튼 */
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    padding: 13px 24px;
+    box-sizing: border-box;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+/* 등록 버튼 */
+.submit-btn {
+    min-width: 120px;
+    padding: 13px 25px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* hover */
+.cancel-btn:hover {
+    background: #334155;
+    color: #ffffff;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(37, 99, 235, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .write-container {
+        padding: 25px 20px;
+        margin: 25px auto;
+        border-radius: 15px;
+    }
+
+    .write-container h1 {
+        font-size: 25px;
+    }
+
+    .write-subtitle {
+        margin-bottom: 30px;
+    }
+
+    .form-group textarea {
+        min-height: 220px;
+    }
+
+    .write-buttons {
+        gap: 8px;
+    }
+
+    .cancel-btn,
+    .submit-btn {
+        flex: 1;
+        padding: 13px 10px;
+    }
+}

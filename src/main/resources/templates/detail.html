@@ -1,31 +1,50 @@
+
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시글 상세</title>
-    <link rel="stylesheet" href="/css/board.css">
 
+    <link rel="stylesheet" href="/css/board.css">
+    <link rel="stylesheet" href="/css/detail.css">
 </head>
+
 <body>
+<!-- 배경 파티클 -->
+<canvas id="networkCanvas"></canvas>
 <main class="main-content">
     <div class="board-container">
-        <h1 th:text="${board.title}">게시글 제목</h1>
-        <p>
-            작성자 :
-            <span th:text="${board.writer}"></span>
-        </p>
-        <hr>
 
-        <div th:text="${board.content}">
+        <div class="detail-header">
+            <span class="detail-category">COMMUNITY</span>
+
+            <h1 th:text="${board.title}">게시글 제목</h1>
+
+            <div class="detail-writer">
+                <span>WRITER</span>
+                <strong th:text="${board.writer}">작성자</strong>
+            </div>
+        </div>
+
+        <div class="detail-content"
+             th:text="${board.content}">
             게시글 내용
         </div>
 
-        <br>
+        <div class="detail-footer">
+            <a href="/" class="detail-back">
+                <span>←</span> 목록으로 돌아가기
+            </a>
 
-        <a href="/">목록으로 돌아가기</a>
+            <span class="detail-number">
+                POST NO. <span th:text="${board.boardId}">1</span>
+            </span>
+        </div>
 
     </div>
-
 </main>
+<script src="/javascript/network.js" defer></script>
+
 </body>
 </html>

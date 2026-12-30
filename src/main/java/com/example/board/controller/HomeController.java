@@ -7,6 +7,7 @@ import com.example.board.dto.Board;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
@@ -28,7 +29,6 @@ public class HomeController {
         return "board";
     }
 
-
     //게시글 상세 페이지
     @GetMapping("/board/detail")
     public String detail(@RequestParam Long id, Model model) {
@@ -37,6 +37,27 @@ public class HomeController {
                 .findFirst()
                 .orElse(null);
         model.addAttribute("board", board);
-        return  "detail";
+        return "detail";
     }
+
+    //글쓰기 페이지 열기
+    @GetMapping("/board/write")
+    public String writeForm() {
+        return "write";
+    }
+
+    //글 등록하기
+    @PostMapping("/board/write")
+    public String write(
+            @RequestParam("title") String title,
+            @RequestParam("writer") String writer,
+            @RequestParam("content") String content) {
+
+        System.out.println("제목" + title);
+        System.out.println("작성자" + writer);
+        System.out.println("내용" + content);
+        return "write";
+
+    }
+
 }

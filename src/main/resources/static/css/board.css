@@ -12,6 +12,29 @@ body {
     font-family: Arial, sans-serif;
 }
 
+.main-header {
+    text-align: center;
+}
+
+.main-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.main-header p {
+    color: #b0b8c5;
+    margin: 12px 0;
+}
+
+.main-header span {
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
 /* 배경 파티클 */
 #networkCanvas {
     position: fixed;
@@ -510,4 +533,31 @@ body {
     .board-item:hover {
         transform: none;
     }
+}
+
+
+/* 글쓰기 버튼 영역 */
+.write-area {
+    display: flex;
+    justify-content: flex-end;
+    margin: 20px 0;
+}
+
+/* 글쓰기 버튼 */
+.write-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+/* 마우스 올렸을 때 */
+.write-btn:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
 }
