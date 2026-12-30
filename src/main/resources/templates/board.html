@@ -3,33 +3,57 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>자유게시판</title>
+
     <link rel="stylesheet" href="/css/board.css">
 </head>
 <body>
 
-<h1>자유게시판</h1>
+<!-- 배경 파티클 -->
+<canvas id="networkCanvas"></canvas>
+<main class="main-content">
+    <section class="board-container">
+        <div class="board-header">
 
-<table>
-    <thead>
-    <tr>
-        <th>번호</th>
-        <th>제목</th>
-        <th>작성자</th>
-    </tr>
-    </thead>
+        </div>
+        <!-- 게시글 목록 -->
+        <div class="board-list">
 
-    <tbody>
-    <tr th:each="board : ${boards}">
-        <td>
-            <a th:href="@{/board/detail(id=${board.boardId})}"
-               th:text="${board.boardId}">
-            </a>
-        </td>
+            <div class="board-item"
+                 th:each="board : ${boards}"
+                 th:onclick="|location.href='@{/board/detail(id=${board.boardId})}'|">
 
-    </tr>
-    </tbody>
-</table>
+                <div class="board-number"
+                     th:text="${board.boardId}">
+                </div>
+
+                <div class="board-info">
+                    <span class="board-category">FREE BOARD</span>
+
+                    <h3 th:text="${board.title}"></h3>
+
+                    <span class="board-writer"
+                          th:text="${board.writer}">
+                    </span>
+                </div>
+
+                <div class="board-arrow">
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="board-footer">
+            TOTAL <span th:text="${#lists.size(boards)}">0</span> POSTS
+        </div>
+    </section>
+
+</main>
+
+<script src="/javascript/network.js" defer></script>
 
 </body>
 </html>

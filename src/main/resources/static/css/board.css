@@ -1,31 +1,513 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
+    min-height: 100vh;
+    background: #080d19;
+    color: #fff;
     font-family: Arial, sans-serif;
-    margin: 40px;
-    background-color: #f5f6fa;
 }
 
-h1 {
-    text-align: center;
-    color: #333;
-}
-
-table {
+/* 배경 파티클 */
+#networkCanvas {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    border-collapse: collapse;
-    background-color: white;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
 }
 
-th, td {
-    padding: 15px;
-    text-align: center;
-    border: 1px solid #ddd;
+/* 메인 영역 */
+.main-content {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 100px 20px;
 }
 
-th {
-    background-color: #333;
-    color: white;
+/* 게시판 컨테이너 */
+.board-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
 }
 
-td {
-    color: #555;
+
+
+
+/* 게시글 목록 */
+.board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 게시글 카드 */
+.board-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 24px 28px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    transition:
+            transform 0.3s ease,
+            background 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
+}
+
+/* 호버 효과 */
+.board-item:hover {
+    transform: translateY(-5px);
+
+    background: rgba(55, 105, 190, 0.13);
+
+    border-color: rgba(100, 155, 255, 0.55);
+
+    box-shadow:
+            0 10px 30px rgba(30, 90, 200, 0.12);
+}
+
+/* 게시글 번호 */
+.board-number {
+    color: #6685b9;
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 35px;
+}
+
+/* 게시글 정보 */
+.board-info {
+    flex: 1;
+}
+
+.board-category {
+    color: #659aff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.board-info h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 8px 0;
+    color: #e8edf7;
+    transition: color 0.3s ease;
+}
+
+.board-item:hover .board-info h3 {
+    color: #8ebaff;
+}
+
+.board-writer {
+    font-size: 12px;
+    color: #77849a;
+}
+
+/* 화살표 */
+.board-arrow {
+    color: #61718c;
+    font-size: 22px;
+    transition:
+            transform 0.3s ease,
+            color 0.3s ease;
+}
+
+.board-item:hover .board-arrow {
+    transform: translate(4px, -4px);
+    color: #83b4ff;
+}
+
+/* 하단 */
+.board-footer {
+    margin-top: 25px;
+    text-align: right;
+    color: #71809a;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.board-footer span {
+    color: #8db7ff;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .main-content {
+        padding: 70px 18px;
+    }
+
+
+    .board-item {
+        padding: 20px 16px;
+        gap: 15px;
+    }
+
+    .board-info h3 {
+        font-size: 15px;
+    }
+}
+
+/* 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+    .board-item,
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #080d19;
+        color: #fff;
+        font-family: Arial, sans-serif;
+    }
+
+    /* 배경 파티클 */
+    #networkCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* 메인 영역 */
+    .main-content {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        padding: 100px 20px;
+    }
+
+    /* 게시판 컨테이너 */
+    .board-container {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+
+
+    /* 게시글 목록 */
+    .board-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* 게시글 카드 */
+    .board-item {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+
+        padding: 24px 28px;
+
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 14px;
+
+        cursor: pointer;
+
+        transition:
+                transform 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    }
+
+    /* 호버 효과 */
+    .board-item:hover {
+        transform: translateY(-5px);
+
+        background: rgba(55, 105, 190, 0.13);
+
+        border-color: rgba(100, 155, 255, 0.55);
+
+        box-shadow:
+                0 10px 30px rgba(30, 90, 200, 0.12);
+    }
+
+    /* 게시글 번호 */
+    .board-number {
+        color: #6685b9;
+        font-size: 18px;
+        font-weight: bold;
+        min-width: 35px;
+    }
+
+    /* 게시글 정보 */
+    .board-info {
+        flex: 1;
+    }
+
+    .board-category {
+        color: #659aff;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .board-info h3 {
+        font-size: 17px;
+        font-weight: 500;
+        margin: 8px 0;
+        color: #e8edf7;
+        transition: color 0.3s ease;
+    }
+
+    .board-item:hover .board-info h3 {
+        color: #8ebaff;
+    }
+
+    .board-writer {
+        font-size: 12px;
+        color: #77849a;
+    }
+
+    /* 화살표 */
+    .board-arrow {
+        color: #61718c;
+        font-size: 22px;
+        transition:
+                transform 0.3s ease,
+                color 0.3s ease;
+    }
+
+    .board-item:hover .board-arrow {
+        transform: translate(4px, -4px);
+        color: #83b4ff;
+    }
+
+    /* 하단 */
+    .board-footer {
+        margin-top: 25px;
+
+        text-align: right;
+        color: #71809a;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .board-footer span {
+        color: #8db7ff;
+    }
+
+    /* 모바일 */
+    @media (max-width: 600px) {
+        .main-content {
+            padding: 70px 18px;
+        }
+
+
+
+        .board-item {
+            padding: 20px 16px;
+            gap: 15px;
+        }
+
+        .board-info h3 {
+            font-size: 15px;
+        }
+    }
+
+    /* 모션 감소 설정 */
+    @media (prefers-reduced-motion: reduce) {
+        .board-item,
+        .board-info h3,
+        .board-arrow {
+            transition: none;
+        }
+
+        .board-item:hover {
+            transform: none;
+        }
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #080d19;
+        color: #fff;
+        font-family: Arial, sans-serif;
+    }
+
+    /* 배경 파티클 */
+    #networkCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* 메인 영역 */
+    .main-content {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        padding: 100px 20px;
+    }
+
+    /* 게시판 컨테이너 */
+    .board-container {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+
+
+    /* 게시글 목록 */
+    .board-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* 게시글 카드 */
+    .board-item {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+
+        padding: 24px 28px;
+
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 14px;
+
+        cursor: pointer;
+
+        transition:
+                transform 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    }
+
+    /* 호버 효과 */
+    .board-item:hover {
+        transform: translateY(-5px);
+
+        background: rgba(55, 105, 190, 0.13);
+
+        border-color: rgba(100, 155, 255, 0.55);
+
+        box-shadow:
+                0 10px 30px rgba(30, 90, 200, 0.12);
+    }
+
+    /* 게시글 번호 */
+    .board-number {
+        color: #6685b9;
+        font-size: 18px;
+        font-weight: bold;
+        min-width: 35px;
+    }
+
+    /* 게시글 정보 */
+    .board-info {
+        flex: 1;
+    }
+
+    .board-category {
+        color: #659aff;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .board-info h3 {
+        font-size: 17px;
+        font-weight: 500;
+        margin: 8px 0;
+        color: #e8edf7;
+        transition: color 0.3s ease;
+    }
+
+    .board-item:hover .board-info h3 {
+        color: #8ebaff;
+    }
+
+    .board-writer {
+        font-size: 12px;
+        color: #77849a;
+    }
+
+    /* 화살표 */
+    .board-arrow {
+        color: #61718c;
+        font-size: 22px;
+        transition:
+                transform 0.3s ease,
+                color 0.3s ease;
+    }
+
+    .board-item:hover .board-arrow {
+        transform: translate(4px, -4px);
+        color: #83b4ff;
+    }
+
+    /* 하단 */
+    .board-footer {
+        margin-top: 25px;
+        text-align: right;
+        color: #71809a;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .board-footer span {
+        color: #8db7ff;
+    }
+
+    /* 모바일 */
+    @media (max-width: 600px) {
+        .main-content {
+            padding: 70px 18px;
+        }
+
+    }
+
+    /* 모션 감소 설정 */
+    @media (prefers-reduced-motion: reduce) {
+        .board-item,
+        .board-info h3,
+        .board-arrow {
+            transition: none;
+        }
+
+        .board-item:hover {
+            transform: none;
+        }
+    }
+
+    .board-info h3,
+    .board-arrow {
+        transition: none;
+    }
+
+    .board-item:hover {
+        transform: none;
+    }
 }
